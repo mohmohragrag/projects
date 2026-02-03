@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Production Tracker (QTY + Stages + Weight)</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>متابعة إنتاج المشروع (QTY + مراحل + وزن)</h2>
+
+<div class="note">
+  ✔ كل مرحلة فيها عدد CheckBoxes = QTY <br>
+  % الصف = متوسط إنجاز المراحل المتاحة حسب نوع المارك <br>
+  % المشروع = محسوب <b>بالوزن</b> (Weighted by Weight) <br>
+  💾 حفظ تلقائي LocalStorage
+</div>
+
+<div class="toolbar">
+  <div class="searchBox">
+    <label><b>بحث MARK:</b></label>
+    <input id="searchInput" type="text" placeholder="اكتب مثلاً PU10 أو C1...">
+    <span class="muted">فلترة فورية</span>
+  </div>
+
+  <button class="btn-export" id="exportBtn">تصدير Excel</button>
+  <button class="btn-reset" id="resetBtn">تصفير المشروع</button>
+</div>
+
+<table id="prodTable">
+  <thead>
+    <tr>
+      <th>MARK</th>
+      <th>QTY</th>
+      <th>Unit Weight (kg)</th>
+      <th>Total Weight (ton)</th>
+      <th>المراحل</th>
+      <th>% الصف</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<div class="summary">
+  <div class="box">
+    <div class="k">إجمالي وزن المشروع (طن)</div>
+    <div class="v" id="totalProjectWeight">0.000</div>
+  </div>
+  <div class="box">
+    <div class="k">وزن منجز (طن)</div>
+    <div class="v" id="doneWeight">0.000</div>
+  </div>
+  <div class="box">
+    <div class="k">وزن متبقي (طن)</div>
+    <div class="v" id="remainWeight">0.000</div>
+  </div>
+  <div class="box">
+    <div class="k">نسبة إنجاز المشروع</div>
+    <div class="v" id="total">0.0%</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
